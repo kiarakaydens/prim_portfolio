@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primrose Ncube | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{
+  --rose:#e8537a; --rose-lt:#f4a0b5; --rose-dk:#c0395a;
+  --mauve:#9c6b8a; --mauve-lt:#c9a8bc; --mauve-dk:#6d3d5e;
+  --blush:#fce8ef; --petal:#f9dde8; --plum:#4a1942;
+  --bg:#fdf6f0; --bg2:#fce8ef;
+  --nav-bg:rgba(253,246,240,0.95);
+  --txt:#3a1a2e; --txt2:#8a5a72;
+  --border:rgba(156,107,138,0.2);
+  --gr:linear-gradient(135deg,#e8537a,#9c6b8a);
+  --grl:linear-gradient(135deg,#f4a0b5,#c9a8bc);
+  --gc:linear-gradient(135deg,rgba(255,255,255,0.93),rgba(252,232,239,0.5));
+  --gh:linear-gradient(160deg,#fdf6f0 0%,#fce8ef 50%,#f0ddf0 100%);
+  --sh:0 6px 28px rgba(232,83,122,0.16);
+  --r:20px; --rp:999px;
+  --fd:'Cormorant Garamond',serif;
+  --fb:'Plus Jakarta Sans',sans-serif;
+  --fm:'Fira Code',monospace;
+}
+[data-theme="dark"]{
+  --bg:#1e0a18; --bg2:#280d20;
+  --nav-bg:rgba(30,10,24,0.96);
+  --txt:#f5e0ec; --txt2:#c9a8bc;
+  --border:rgba(201,168,188,0.18);
+  --gc:linear-gradient(135deg,rgba(40,13,32,0.95),rgba(109,61,94,0.25));
+  --gh:linear-gradient(160deg,#1e0a18,#280d20,#3a0a2e);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);overflow-x:hidden;transition:background .4s,color .4s}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gr);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:.9rem 2.5rem;background:var(--nav-bg);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.5rem}
+.logo-dot{width:7px;height:7px;background:var(--rose);border-radius:50%}
+.logo-text{font-family:var(--fd);font-size:1.3rem;font-weight:600;font-style:italic;background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nl{display:flex;gap:2rem;list-style:none}
+.nl a{font-family:var(--fb);font-size:.78rem;font-weight:500;color:var(--txt2);transition:color .3s;position:relative;padding-bottom:3px}
+.nl a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1.5px;background:var(--gr);transition:left .3s,right .3s;border-radius:2px}
+.nl a:hover{color:var(--rose)}
+.nl a:hover::after{left:0;right:0}
+.nr{display:flex;align-items:center;gap:.8rem}
+.tbtn{background:none;border:1.5px solid var(--border);border-radius:var(--rp);padding:.32rem .9rem;cursor:pointer;display:flex;align-items:center;gap:.4rem;color:var(--txt2);font-family:var(--fb);font-size:.72rem;transition:all .3s}
+.tbtn:hover{border-color:var(--rose);color:var(--rose)}
+.hbg{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:4px}
+.hbg span{display:block;width:20px;height:1.5px;background:var(--rose);border-radius:var(--rp);transition:all .3s}
+.hbg.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.mnav{display:none;position:fixed;top:58px;left:0;right:0;bottom:0;background:var(--bg);z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mnav.open{display:flex}
+.mnav a{font-family:var(--fd);font-size:1.5rem;font-style:italic;color:var(--txt);letter-spacing:1px;transition:color .3s}
+.mnav a:hover{color:var(--rose)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--gh);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 2.5rem 5rem}
+.db{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.db1{width:500px;height:500px;background:rgba(232,83,122,.1);top:-80px;right:-80px;animation:dbf 9s ease-in-out infinite}
+.db2{width:380px;height:380px;background:rgba(156,107,138,.1);bottom:-60px;left:-60px;animation:dbf 11s ease-in-out infinite reverse}
+@keyframes dbf{0%,100%{transform:scale(1)}50%{transform:scale(1.08) translate(12px,-12px)}}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1000px;width:100%;position:relative;z-index:2}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-family:var(--fm);font-size:.68rem;color:var(--rose);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem;animation:fadeUp .8s ease both}
+.eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+.hn{font-family:var(--fd);font-size:clamp(2.8rem,5vw,5rem);font-weight:700;line-height:.95;margin-bottom:1.2rem;animation:fadeUp .8s .15s ease both}
+.hn .first{display:block;font-style:italic;color:var(--txt)}
+.hn .last{display:block;background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-role{font-family:var(--fb);font-size:.92rem;color:var(--txt2);margin-bottom:1.5rem;animation:fadeUp .8s .28s ease both}
+.rt{color:var(--rose-dk);border-right:2px solid var(--rose);padding-right:3px;animation:bl .85s step-end infinite}
+@keyframes bl{0%,100%{border-color:var(--rose)}50%{border-color:transparent}}
+.hero-desc{font-size:.9rem;color:var(--txt2);line-height:1.8;max-width:380px;margin-bottom:2rem;animation:fadeUp .8s .4s ease both}
+.hbtns{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2rem;animation:fadeUp .8s .52s ease both}
+.bp{display:inline-flex;align-items:center;gap:.55rem;padding:.78rem 1.8rem;background:var(--gr);color:#fff;font-family:var(--fb);font-size:.8rem;font-weight:600;border:none;border-radius:var(--rp);cursor:pointer;transition:all .32s;box-shadow:var(--sh)}
+.bp:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.bo{display:inline-flex;align-items:center;gap:.55rem;padding:.78rem 1.8rem;background:transparent;color:var(--mauve-dk);font-family:var(--fb);font-size:.8rem;font-weight:600;border:1.5px solid var(--mauve-lt);border-radius:var(--rp);cursor:pointer;transition:all .32s}
+.bo:hover{background:rgba(156,107,138,.08);border-color:var(--mauve);transform:translateY(-2px)}
+.scroll-pill{display:flex;align-items:center;gap:.7rem;animation:fadeUp .8s .65s ease both}
+.scroll-pill span{font-family:var(--fm);font-size:.6rem;color:var(--txt2);letter-spacing:2px;text-transform:uppercase}
+.scroll-track{width:36px;height:1px;background:rgba(156,107,138,.3);position:relative;overflow:hidden;border-radius:1px}
+.scroll-dot{position:absolute;left:0;top:-1px;width:10px;height:3px;background:var(--rose);border-radius:2px;animation:slideDot 1.8s ease-in-out infinite}
+@keyframes slideDot{0%{left:0;opacity:1}80%{left:26px;opacity:1}100%{left:26px;opacity:0}}
+
+/* ROUND PHOTO */
+.photo-side{display:flex;align-items:center;justify-content:center}
+.photo-wrap{position:relative;width:300px;height:300px}
+.photo-glow{position:absolute;inset:-16px;background:var(--gr);border-radius:50%;opacity:.2;filter:blur(20px);animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.35;transform:scale(1.04)}}
+.photo-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(232,83,122,.4);animation:spinRing 12s linear infinite}
+@keyframes spinRing{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.photo-ring::before{content:'';position:absolute;top:4px;left:50%;width:10px;height:10px;background:var(--rose);border-radius:50%;transform:translateX(-50%)}
+.photo-img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:50%;border:4px solid rgba(255,255,255,.8);position:relative;z-index:1;display:block}
+[data-theme="dark"] .photo-img{border-color:rgba(255,255,255,.15)}
+.photo-badge{position:absolute;bottom:10px;right:10px;z-index:2;background:var(--gr);color:#fff;font-family:var(--fm);font-size:.6rem;padding:.3rem .7rem;border-radius:var(--rp);letter-spacing:1px;text-transform:uppercase;box-shadow:var(--sh)}
+
+/* SECTIONS */
+section{padding:6rem 2.5rem;position:relative;z-index:1}
+.container{max-width:1080px;margin:0 auto}
+.sec-pre{font-family:var(--fm);font-size:.67rem;color:var(--mauve);letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
+.sec-pre::before{content:'◇';font-size:.6rem}
+.sec-title{font-family:var(--fd);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1;margin-bottom:.8rem;font-style:italic}
+.sec-title em{font-style:normal;background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sec-rule{display:flex;align-items:center;gap:.7rem;margin-bottom:3rem}
+.sec-rule-line{flex:0 0 36px;height:1.5px;background:var(--gr);border-radius:2px}
+.sec-rule-diamond{width:7px;height:7px;background:var(--rose);transform:rotate(45deg);border-radius:1px;flex-shrink:0}
+.sec-rule-fade{flex:0 0 18px;height:1px;background:var(--grl);border-radius:2px;opacity:.5}
+
+/* ABOUT */
+#about{background:var(--bg)}
+.about-layout{display:grid;grid-template-columns:auto 1fr;gap:4rem;align-items:start}
+.about-stats{display:flex;flex-direction:column;gap:1rem;padding:1.8rem;background:var(--gc);border:1px solid var(--border);border-radius:var(--r);width:190px}
+.stat-item{text-align:center;padding:.7rem;border-radius:14px;transition:all .3s;cursor:default}
+.stat-item:hover{background:rgba(232,83,122,.06)}
+.stat-num{font-family:var(--fd);font-size:2.2rem;font-weight:700;font-style:italic;background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat-lbl{font-family:var(--fm);font-size:.62rem;color:var(--txt2);margin-top:.2rem}
+.stat-rule{height:1px;background:var(--border);margin:.2rem 0}
+.about-text h3{font-family:var(--fd);font-size:1.5rem;font-style:italic;margin-bottom:.9rem}
+.about-text p{color:var(--txt2);line-height:1.82;margin-bottom:.9rem;font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+.tag{padding:.28rem .85rem;border-radius:var(--rp);font-family:var(--fb);font-size:.7rem;font-weight:500;border:1px solid var(--border);color:var(--txt2);background:rgba(232,83,122,.04);transition:all .3s}
+.tag:hover{border-color:var(--rose-lt);color:var(--rose-dk);background:rgba(232,83,122,.07)}
+
+/* SKILLS */
+#skills{background:var(--bg2)}
+.skills-list{display:flex;flex-direction:column;gap:1rem}
+.sk-row{background:var(--gc);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem 1.8rem;display:grid;grid-template-columns:210px 1fr;align-items:center;gap:1.5rem;transition:all .4s;position:relative;overflow:hidden}
+.sk-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gr);transform:scaleY(0);transition:transform .4s;transform-origin:bottom;border-radius:0 2px 2px 0}
+.sk-row:hover::before{transform:scaleY(1)}
+.sk-row:hover{transform:translateX(5px);border-color:rgba(232,83,122,.3);box-shadow:var(--sh)}
+.sk-label{display:flex;align-items:center;gap:.7rem}
+.sk-ico{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,rgba(232,83,122,.1),rgba(156,107,138,.18));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.sk-name{font-family:var(--fd);font-size:.95rem;font-style:italic;font-weight:600;color:var(--txt)}
+.sk-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;align-items:center;gap:.28rem;padding:.28rem .75rem;border-radius:var(--rp);background:rgba(232,83,122,.06);border:1px solid rgba(232,83,122,.18);font-family:var(--fm);font-size:.7rem;color:var(--txt);transition:all .3s}
+.chip:hover{background:rgba(232,83,122,.13);border-color:var(--rose-lt);color:var(--rose-dk)}
+
+/* CERTS */
+#certs{background:var(--bg)}
+.certs-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.6rem}
+.cert-card{background:var(--gc);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .4s;display:flex;flex-direction:column}
+.cert-card:hover{transform:translateY(-6px);border-color:rgba(232,83,122,.3);box-shadow:0 16px 48px rgba(232,83,122,.12)}
+.cert-img-wrap{position:relative;overflow:hidden;height:165px;background:var(--blush);border-bottom:1px solid var(--border);flex-shrink:0}
+.cert-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s;display:block}
+.cert-card:hover .cert-img-wrap img{transform:scale(1.04)}
+.cert-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(232,83,122,.15),transparent);pointer-events:none}
+.cert-platform-badge{position:absolute;top:.7rem;right:.7rem;font-family:var(--fm);font-size:.58rem;color:#fff;background:var(--rose);border-radius:var(--rp);padding:.18rem .6rem;letter-spacing:.5px;text-transform:uppercase}
+.cert-ph-icon{display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem}
+.cert-body{padding:1.3rem 1.5rem 1.5rem;flex:1;display:flex;flex-direction:column}
+.cert-badge-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap}
+.cert-badge{font-family:var(--fm);font-size:.58rem;color:var(--rose-dk);border:1px solid rgba(232,83,122,.3);border-radius:var(--rp);padding:.16rem .6rem;background:rgba(232,83,122,.06);text-transform:uppercase;letter-spacing:.5px}
+.cert-date{font-family:var(--fm);font-size:.58rem;color:var(--txt2)}
+.cert-name{font-family:var(--fd);font-size:1.05rem;font-style:italic;font-weight:600;color:var(--txt);line-height:1.3;margin-bottom:.7rem}
+.cert-desc{font-size:.84rem;color:var(--txt2);line-height:1.72;margin-bottom:1rem;flex:1}
+.cert-skills{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.cs{padding:.18rem .6rem;border-radius:var(--rp);background:rgba(156,107,138,.08);border:1px solid rgba(156,107,138,.2);font-family:var(--fm);font-size:.64rem;color:var(--mauve)}
+.cert-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.cert-num{font-family:var(--fm);font-size:.62rem;color:var(--txt2)}
+.cert-link{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--fb);font-size:.75rem;font-weight:600;color:#fff;background:var(--gr);padding:.38rem 1rem;border-radius:var(--rp);transition:all .3s;box-shadow:0 2px 10px rgba(232,83,122,.25);cursor:pointer}
+.cert-link:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 4px 16px rgba(232,83,122,.35)}
+.pph{border:2px dashed rgba(232,83,122,.18);border-radius:var(--r);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.8rem;padding:2rem;transition:all .3s;background:rgba(232,83,122,.02)}
+.pph:hover{border-color:rgba(232,83,122,.38)}
+.pph i{font-size:1.8rem;color:rgba(232,83,122,.22)}
+.pph p{font-family:var(--fm);font-size:.72rem;color:var(--txt2);line-height:1.6}
+
+/* CONTACT */
+#contact{padding:0}
+.contact-outer{display:grid;grid-template-columns:1fr 1fr;min-height:580px}
+.contact-accent{background:var(--gr);padding:5rem 3.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.contact-accent::after{content:'Prim';font-family:var(--fd);font-size:11rem;font-weight:700;font-style:italic;color:rgba(255,255,255,.06);position:absolute;bottom:-2rem;right:-1rem;line-height:1;pointer-events:none}
+.contact-accent h3{font-family:var(--fd);font-size:1.8rem;font-style:italic;color:#fff;margin-bottom:.8rem;font-weight:600}
+.contact-accent > p{font-size:.9rem;color:rgba(255,255,255,.82);line-height:1.78;margin-bottom:.8rem}
+.ca-note{font-family:var(--fm);font-size:.72rem;color:rgba(255,255,255,.65);margin-bottom:2rem}
+.c-items{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.8rem}
+.c-item{display:flex;align-items:center;gap:.8rem;padding:.72rem 1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;transition:all .3s;color:#fff}
+.c-item:hover{background:rgba(255,255,255,.2);transform:translateX(4px)}
+.c-ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;color:#fff}
+.c-lbl{font-family:var(--fm);font-size:.6rem;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:1px}
+.c-val{font-size:.84rem;color:#fff;margin-top:.08rem}
+.soc-lbl{font-family:var(--fb);font-size:.8rem;color:rgba(255,255,255,.7);margin-bottom:.7rem}
+.soc-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.sa{display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .85rem;border-radius:var(--rp);border:1px solid rgba(255,255,255,.25);font-family:var(--fm);font-size:.69rem;color:rgba(255,255,255,.85);transition:all .3s}
+.sa:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
+.contact-panel{padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;background:var(--bg2)}
+.fw{background:var(--gc);border:1px solid var(--border);border-radius:var(--r);padding:2rem}
+.ftitle{font-family:var(--fd);font-size:1.1rem;font-style:italic;font-weight:600;color:var(--txt);margin-bottom:1.5rem}
+.fg{margin-bottom:1.1rem}
+.fl2{display:block;font-family:var(--fm);font-size:.63rem;color:var(--mauve);letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem}
+.fc{width:100%;padding:.74rem 1rem;background:rgba(255,255,255,.75);border:1.5px solid var(--border);border-radius:12px;color:var(--txt);font-family:var(--fb);font-size:.86rem;outline:none;transition:all .3s}
+[data-theme="dark"] .fc{background:rgba(30,10,24,.65)}
+.fc:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,83,122,.1)}
+.fc.err{border-color:#e03060}
+textarea.fc{resize:vertical;min-height:100px}
+.fe{font-family:var(--fm);font-size:.63rem;color:#e03060;margin-top:.3rem;display:none}
+.fe.show{display:block}
+.fsuc{text-align:center;padding:1.6rem;display:none}
+.fsuc.show{display:block}
+.fsuc i{font-size:2.4rem;color:var(--rose);margin-bottom:.6rem;display:block}
+.fsuc h3{font-family:var(--fd);font-style:italic;color:var(--rose-dk);margin-bottom:.4rem}
+.fsuc p{color:var(--txt2);font-size:.84rem}
+.bsub{width:100%;padding:.86rem;background:var(--gr);border:none;border-radius:var(--rp);font-family:var(--fb);font-size:.82rem;font-weight:600;color:#fff;cursor:pointer;transition:all .32s;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.bsub:hover{filter:brightness(1.07);transform:translateY(-2px)}
+
+footer{padding:2.2rem 2.5rem;background:var(--plum);text-align:center}
+.flogo{font-family:var(--fd);font-size:1.2rem;font-style:italic;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:.6rem}
+.ftxt{font-family:var(--fm);font-size:.68rem;color:rgba(255,255,255,.45);margin-bottom:.3rem}
+.flinks{display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.flinks a{font-family:var(--fm);font-size:.67rem;color:rgba(255,255,255,.45);transition:color .3s}
+.flinks a:hover{color:var(--rose-lt)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .photo-side{order:-1}
+  .hbtns{justify-content:center}
+  .about-layout{grid-template-columns:1fr;gap:2rem}
+  .about-stats{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .stat-rule{display:none}
+  .stat-item{flex:1;min-width:80px}
+  .contact-outer{grid-template-columns:1fr}
+  .contact-accent{padding:3rem 2rem;min-height:auto}
+  .contact-panel{padding:3rem 2rem}
+}
+@media(max-width:768px){
+  .nl{display:none}
+  .hbg{display:flex}
+  section{padding:4rem 1.5rem}
+  .tbtn span{display:none}
+  .sk-row{grid-template-columns:1fr;gap:.8rem}
+  .hero{padding:7rem 1.5rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <span class="logo-text">Primrose</span>
+  </div>
+  <ul class="nl">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nr">
+    <button class="tbtn" id="tbtn">
+      <i class="fas fa-sun" id="tIco"></i>
+      <span id="tLbl">Light</span>
+    </button>
+    <button class="hbg" id="hbg">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mnav" id="mnav">
+  <a href="#about" onclick="cNav()">About</a>
+  <a href="#skills" onclick="cNav()">Skills</a>
+  <a href="#certs" onclick="cNav()">Certificates</a>
+  <a href="#contact" onclick="cNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="db db1"></div>
+  <div class="db db2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Portfolio 2026</div>
+      <h1 class="hn">
+        <span class="first">Primrose</span>
+        <span class="last">Ncube</span>
+      </h1>
+      <div class="hero-role">
+        <span style="color:var(--txt2)">I am a(n)&nbsp;</span>
+        <span class="rt" id="roleT">Aspiring Developer</span>
+      </div>
+      <p class="hero-desc">A creative, detail-driven student and developer who believes great software should feel as beautiful as it looks — blending clean code with elegant design.</p>
+      <div class="hbtns">
+        <a href="#certs" class="bp"><i class="fas fa-folder-open"></i>&nbsp; View My Work</a>
+        <a href="#contact" class="bo"><i class="far fa-envelope"></i>&nbsp; Say Hello</a>
+      </div>
+      <div class="scroll-pill">
+        <span>Scroll</span>
+        <div class="scroll-track"><div class="scroll-dot"></div></div>
+      </div>
+    </div>
+
+    <!-- ROUND PHOTO -->
+    <div class="photo-side">
+      <div class="photo-wrap">
+        <div class="photo-glow"></div>
+        <div class="photo-ring"></div>
+        <img class="photo-img" src="primrose_photo.jpg" alt="Primrose Ncube">
+        <div class="photo-badge">Prim &#10022;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-pre">01 &mdash; who am i</div>
+    <h2 class="sec-title">About <em>Me</em></h2>
+    <div class="sec-rule">
+      <div class="sec-rule-line"></div>
+      <div class="sec-rule-diamond"></div>
+      <div class="sec-rule-fade"></div>
+    </div>
+    <div class="about-layout">
+      <div class="reveal">
+        <div class="about-stats">
+          <div class="stat-item"><div class="stat-num" data-t="2">0</div><div class="stat-lbl">Years Learning</div></div>
+          <div class="stat-rule"></div>
+          <div class="stat-item"><div class="stat-num" data-t="4">0</div><div class="stat-lbl">Technologies</div></div>
+          <div class="stat-rule"></div>
+          <div class="stat-item"><div class="stat-num" data-t="3">0</div><div class="stat-lbl">Certs Earned</div></div>
+        </div>
+      </div>
+      <div class="about-text reveal" style="transition-delay:.12s">
+        <h3>Aspiring Software Developer &amp; Digital Creative</h3>
+        <p>I'm <strong style="background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Primrose Ncube</strong> — or simply <strong style="color:var(--rose-dk)">Prim</strong>. I'm a passionate student and developer with a love for crafting clean, functional, and beautiful digital experiences.</p>
+        <p>Whether it's scripting in Python, building responsive web pages, or exploring cybersecurity — I approach every project with curiosity, precision, and a creative eye.</p>
+        <p>My goal is to grow into a well-rounded developer who builds software that genuinely makes a difference.</p>
+        <div class="tags">
+          <span class="tag">Student</span>
+          <span class="tag">Developer</span>
+          <span class="tag">Creative</span>
+          <span class="tag">Zimbabwe &#127487;&#127484;</span>
+          <span class="tag">Tech Enthusiast</span>
+          <span class="tag">Cybersecurity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-pre">02 &mdash; what i know</div>
+    <h2 class="sec-title">My <em>Skills</em></h2>
+    <div class="sec-rule">
+      <div class="sec-rule-line"></div>
+      <div class="sec-rule-diamond"></div>
+      <div class="sec-rule-fade"></div>
+    </div>
+    <div class="skills-list">
+      <div class="sk-row reveal">
+        <div class="sk-label">
+          <div class="sk-ico">&#128013;</div>
+          <div class="sk-name">Programming Languages</div>
+        </div>
+        <div class="sk-chips">
+          <div class="chip">&#128013; Python</div>
+          <div class="chip">&#127760; JavaScript</div>
+        </div>
+      </div>
+      <div class="sk-row reveal" style="transition-delay:.08s">
+        <div class="sk-label">
+          <div class="sk-ico">&#9883;</div>
+          <div class="sk-name">Frameworks &amp; Libraries</div>
+        </div>
+        <div class="sk-chips">
+          <div class="chip">&#129514; Flask</div>
+          <div class="chip">&#127774; Tailwind</div>
+          <div class="chip">&#128062; Bootstrap</div>
+        </div>
+      </div>
+      <div class="sk-row reveal" style="transition-delay:.16s">
+        <div class="sk-label">
+          <div class="sk-ico">&#128295;</div>
+          <div class="sk-name">Tools &amp; Platforms</div>
+        </div>
+        <div class="sk-chips">
+          <div class="chip">&#128760; Git</div>
+          <div class="chip">&#9728;&#65039; GitHub</div>
+          <div class="chip">&#127760; HTML5</div>
+          <div class="chip">&#127752; CSS3</div>
+        </div>
+      </div>
+      <div class="sk-row reveal" style="transition-delay:.24s">
+        <div class="sk-label">
+          <div class="sk-ico">&#128451;</div>
+          <div class="sk-name">Databases</div>
+        </div>
+        <div class="sk-chips">
+          <div class="chip">&#128316; SQLite3</div>
+          <div class="chip">&#128038; MySQL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES / PROJECTS -->
+<section id="certs">
+  <div class="container">
+    <div class="sec-pre">03 &mdash; credentials &amp; work</div>
+    <h2 class="sec-title">My <em>Certificates / Projects</em></h2>
+    <div class="sec-rule">
+      <div class="sec-rule-line"></div>
+      <div class="sec-rule-diamond"></div>
+      <div class="sec-rule-fade"></div>
+    </div>
+    <div class="certs-wrap">
+
+      <!-- CERT 1: SQL Injection -->
+      <div class="cert-card reveal">
+        <a href="sql_cert.png" target="_blank" style="display:block">
+          <div class="cert-img-wrap">
+            <img src="sql_cert.png" alt="SQL Injection Attacks Certificate">
+            <div class="cert-overlay"></div>
+            <span class="cert-platform-badge">CodeRed</span>
+          </div>
+        </a>
+        <div class="cert-body">
+          <div class="cert-badge-row">
+            <span class="cert-badge">&#127942; Certified</span>
+            <span class="cert-date">12 Apr 2026 &middot; 1 Hour</span>
+          </div>
+          <div class="cert-name">SQL Injection Attacks</div>
+          <p class="cert-desc">A practical course covering how SQL injection vulnerabilities work, how attackers exploit backend databases through crafted queries, and how to defend — including error-based, blind, and UNION-based injection, input validation, and parameterized queries.</p>
+          <div class="cert-skills">
+            <span class="cs">SQL</span>
+            <span class="cs">Web Security</span>
+            <span class="cs">OWASP</span>
+            <span class="cs">SQLMap</span>
+            <span class="cs">Database Security</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-num">No. 490355</span>
+            <a href="sql_cert.png" target="_blank" class="cert-link">
+              <i class="fas fa-external-link-alt"></i> View Certificate
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERT 2: Kali Linux -->
+      <div class="cert-card reveal" style="transition-delay:.1s">
+        <div class="cert-img-wrap" style="background:linear-gradient(135deg,#fce8ef,#f9dde8);display:flex;align-items:center;justify-content:center">
+          <div class="cert-ph-icon">&#128008;</div>
+          <div class="cert-overlay"></div>
+          <span class="cert-platform-badge">Alison</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-badge-row">
+            <span class="cert-badge">&#127942; Certified</span>
+          </div>
+          <div class="cert-name">Kali Linux for Ethical Hackers</div>
+          <p class="cert-desc">A comprehensive course on using Kali Linux as a penetration testing platform. Covers the Kali environment, offensive security tools, network reconnaissance, vulnerability scanning, exploitation techniques, and responsible disclosure practices.</p>
+          <div class="cert-skills">
+            <span class="cs">Kali Linux</span>
+            <span class="cs">Ethical Hacking</span>
+            <span class="cs">Network Recon</span>
+            <span class="cs">Metasploit</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-num">Alison</span>
+            <a href="https://alison.com/shop" target="_blank" class="cert-link">
+              <i class="fas fa-external-link-alt"></i> View Certificate
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERT 3: AI Cybersecurity -->
+      <div class="cert-card reveal" style="transition-delay:.2s">
+        <div class="cert-img-wrap" style="background:linear-gradient(135deg,#f9dde8,#fce8ef);display:flex;align-items:center;justify-content:center">
+          <div class="cert-ph-icon">&#129504;</div>
+          <div class="cert-overlay"></div>
+          <span class="cert-platform-badge">Alison</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-badge-row">
+            <span class="cert-badge">&#127942; Certified</span>
+          </div>
+          <div class="cert-name">AI-Powered Cybersecurity Fundamentals</div>
+          <p class="cert-desc">An introductory course exploring how artificial intelligence is transforming the cybersecurity landscape — covering AI-driven threat detection, anomaly detection, automated incident response, and adversarial machine learning concepts.</p>
+          <div class="cert-skills">
+            <span class="cs">AI / ML</span>
+            <span class="cs">Threat Detection</span>
+            <span class="cs">Incident Response</span>
+            <span class="cs">Security Automation</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-num">Alison</span>
+            <a href="https://alison.com/shop" target="_blank" class="cert-link">
+              <i class="fas fa-external-link-alt"></i> View Certificate
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT PLACEHOLDERS -->
+      <div class="pph reveal" style="transition-delay:.1s">
+        <i class="fas fa-plus-circle"></i>
+        <p>Project coming soon<br><span style="color:rgba(232,83,122,.25)"># Add your project details here</span></p>
+      </div>
+      <div class="pph reveal" style="transition-delay:.2s">
+        <i class="fas fa-plus-circle"></i>
+        <p>Project coming soon<br><span style="color:rgba(232,83,122,.25)"># Add your project details here</span></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:0">
+  <div class="contact-outer">
+    <div class="contact-accent">
+      <h3>Let's Create Something Beautiful</h3>
+      <p>Have an idea, an opportunity, or just want to say hello? I'd love to hear from you — reach out through any of the channels below.</p>
+      <p class="ca-note">&#9671; Response time: usually within 24 hours</p>
+      <div class="c-items">
+        <a href="mailto:primrosencube29@gmail.com" class="c-item">
+          <div class="c-ico"><i class="fas fa-envelope"></i></div>
+          <div><div class="c-lbl">Email</div><div class="c-val">primrosencube29@gmail.com</div></div>
+        </a>
+        <a href="tel:+263776141839" class="c-item">
+          <div class="c-ico"><i class="fas fa-phone"></i></div>
+          <div><div class="c-lbl">Cell &amp; SMS</div><div class="c-val">+263 77 614 1839</div></div>
+        </a>
+        <a href="https://github.com/kiarakaydens" target="_blank" class="c-item">
+          <div class="c-ico"><i class="fab fa-github"></i></div>
+          <div><div class="c-lbl">GitHub</div><div class="c-val">kiarakaydens</div></div>
+        </a>
+      </div>
+      <div class="soc-lbl">&#9671; Also get in touch with me on:</div>
+      <div class="soc-row">
+        <a href="https://instagram.com/primrose2936" target="_blank" class="sa"><i class="fab fa-instagram"></i> primrose2936</a>
+        <a href="https://facebook.com/primrose.ncube" target="_blank" class="sa"><i class="fab fa-facebook"></i> primrose ncube</a>
+        <a href="https://tiktok.com/@prim0333" target="_blank" class="sa"><i class="fab fa-tiktok"></i> prim0333</a>
+      </div>
+    </div>
+    <div class="contact-panel reveal">
+      <div class="fw">
+        <div class="ftitle">&#9993; Drop Me a Message</div>
+        <div class="fsuc" id="fsuc">
+          <i class="fas fa-heart"></i>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out, I'll get back to you soon!</p>
+        </div>
+        <form id="cForm" novalidate>
+          <div class="fg">
+            <label class="fl2" for="fn">Your Name</label>
+            <input type="text" id="fn" class="fc" placeholder="e.g. Jane Doe">
+            <div class="fe" id="fnE">Please enter your name.</div>
+          </div>
+          <div class="fg">
+            <label class="fl2" for="fe2">Email Address</label>
+            <input type="email" id="fe2" class="fc" placeholder="e.g. jane@email.com">
+            <div class="fe" id="feE">Please enter a valid email address.</div>
+          </div>
+          <div class="fg">
+            <label class="fl2" for="fm">Message</label>
+            <textarea id="fm" class="fc" rows="4" placeholder="Write your message here..."></textarea>
+            <div class="fe" id="fmE">Please enter a message (at least 10 characters).</div>
+          </div>
+          <button type="submit" class="bsub"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">Primrose Ncube &#10022;</div>
+  <p class="ftxt">Designed &amp; Built by Primrose Ncube &mdash; 2026</p>
+  <p class="ftxt" style="margin-top:.2rem">Deployed via <a href="https://github.com/kiarakaydens" target="_blank" style="color:var(--rose-lt)">GitHub</a> &mdash; kiarakaydens</p>
+  <div class="flinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certificates</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+var html=document.documentElement,tbtn=document.getElementById('tbtn'),tIco=document.getElementById('tIco'),tLbl=document.getElementById('tLbl');
+function setTheme(t){html.setAttribute('data-theme',t);localStorage.setItem('prim-t',t);tIco.className=t==='dark'?'fas fa-moon':'fas fa-sun';tLbl.textContent=t==='dark'?'Dark':'Light';}
+var sv=localStorage.getItem('prim-t')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+setTheme(sv);
+tbtn.addEventListener('click',function(){setTheme(html.getAttribute('data-theme')==='light'?'dark':'light');});
+var hbg=document.getElementById('hbg'),mnav=document.getElementById('mnav');
+hbg.addEventListener('click',function(){hbg.classList.toggle('open');mnav.classList.toggle('open');});
+function cNav(){hbg.classList.remove('open');mnav.classList.remove('open');}
+var roles=['Aspiring Developer','Software Developer','Creative Coder','Python Enthusiast','Web Developer','CS Student'];
+var ri=0,ci=0,dl=false,el=document.getElementById('roleT');
+function type(){var c=roles[ri];if(!dl){el.textContent=c.slice(0,++ci);if(ci===c.length){dl=true;setTimeout(type,2000);return;}}else{el.textContent=c.slice(0,--ci);if(ci===0){dl=false;ri=(ri+1)%roles.length;}}setTimeout(type,dl?65:105);}
+type();
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+function runC(el){var t=parseInt(el.getAttribute('data-t')),s=t/40,c=0;var iv=setInterval(function(){c=Math.min(c+s,t);el.textContent=Math.floor(c)+'+';if(c>=t)clearInterval(iv);},40);}
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('.stat-num').forEach(runC);co.disconnect();}});},{threshold:0.4});
+var cs=document.querySelector('.about-stats');if(cs)co.observe(cs);
+var cForm=document.getElementById('cForm'),fsuc=document.getElementById('fsuc');
+function sE(f,e){document.getElementById(f).classList.add('err');document.getElementById(e).classList.add('show');}
+function cE(f,e){document.getElementById(f).classList.remove('err');document.getElementById(e).classList.remove('show');}
+['fn','fe2','fm'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){var m={fn:'fnE',fe2:'feE',fm:'fmE'};cE(id,m[id]);});});
+cForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('fn').value.trim(),em=document.getElementById('fe2').value.trim(),m=document.getElementById('fm').value.trim(),ok=true;
+  if(!n){sE('fn','fnE');ok=false;}else cE('fn','fnE');
+  if(!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))){sE('fe2','feE');ok=false;}else cE('fe2','feE');
+  if(m.length<10){sE('fm','fmE');ok=false;}else cE('fm','fmE');
+  if(ok){cForm.style.display='none';fsuc.classList.add('show');}
+});
+</script>
+</body>
+</html>
